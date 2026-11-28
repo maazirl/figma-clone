@@ -98,16 +98,19 @@ Press `⌘/` in the app for the full sheet.
 
 ## Deploy (GitHub Pages)
 
-The repo ships with `.github/workflows/deploy.yml`, which publishes `index.html` as the site root
-on every push to `main`.
+`index.html` at the repository root is the entire app, so Pages serves it directly with no build
+step. This repo is already live at **https://maazirl.github.io/figma-clone/**.
 
-1. Create an empty repository on GitHub.
-2. Push this project to it (branch `main`).
-3. **Settings → Pages → Build and deployment → Source: GitHub Actions** (one click, once).
-4. The workflow runs, and the site appears at `https://<user>.github.io/<repo>/`.
+Pages is configured as **Deploy from a branch → `main` → `/ (root)`**. To do the same on a fork:
 
-No workflow needed? You can instead set **Settings → Pages → Deploy from a branch → `main` / `(root)`** —
-`index.html` at the repo root is already the complete app.
+1. Push the project to a public repository (branch `main`).
+2. **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
+   then pick **`main`** and **`/ (root)`** and save.
+3. The site appears at `https://<user>.github.io/<repo>/` within a minute.
+
+Prefer GitHub Actions instead? Add a workflow that uploads `index.html` with
+`actions/upload-pages-artifact` and `actions/deploy-pages`, and set the Pages source to
+*GitHub Actions*.
 
 ## Notes on fidelity
 The UI recreates Figma's dark editor: a 48 px toolbar with the tool cluster and file breadcrumb,
