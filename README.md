@@ -1,5 +1,7 @@
 # Figma clone — a working design tool in the browser
 
+**Live: https://maazirl.github.io/figma-clone/** · open `index.html` locally for the same thing.
+
 A pixel-faithful, fully interactive recreation of Figma's editor UI and workflow, written from
 scratch in vanilla HTML/CSS/JS. No frameworks, no build step, no dependencies, no network calls.
 
